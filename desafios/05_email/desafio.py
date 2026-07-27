@@ -1,12 +1,15 @@
 def email_valido(email: str) -> bool:
     """
-    Verifica se um e-mail "parece" correto, sem regex.
-
-    Regras:
-        - Não pode conter espaços
-        - Deve ter exatamente um caractere '@'
-        - Deve ter pelo menos um ponto '.'
-
-    Retorna True se válido, False caso contrário.
+    Sem expressões regulares. Regras:
+    - Não pode conter espaços
+    - Deve ter exatamente um `@`
+    - Deve ter pelo menos um `.`
+    Retorna True ou False.
     """
-    raise NotImplementedError
+    if " " in email:
+        return False
+    if email.count("@") != 1:
+        return False
+    if "." not in email:
+        return False
+    return True

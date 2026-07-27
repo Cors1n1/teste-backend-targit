@@ -5,4 +5,8 @@ def filtrar_usuarios_ativos(usuarios: list[dict]) -> list[str]:
     Retorna apenas os nomes dos usuários com ativo=True.
     Se nenhum estiver ativo, retorna lista vazia.
     """
-    raise NotImplementedError
+    ativos = []
+    for usuario in usuarios:
+        if usuario.get("ativo"):
+            ativos.append(usuario.get("nome"))
+    return ativos

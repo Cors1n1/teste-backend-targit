@@ -1,6 +1,8 @@
-def padronizar_nomes(nomes: list[str]) -> list[str]:
+def padronizar_nomes(nomes: list) -> list:
     """
-    Recebe uma lista de nomes "sujos" e retorna os nomes formatados
-    em Title Case, sem espaços nas extremidades.
+    Receba uma lista de nomes "sujos" (espaços extras, maiúsculas/minúsculas misturadas)
+    e retorne-os formatados corretamente:
+    - sem espaços nas extremidades
+    - com a capitalização adequada de nomes próprios.
     """
-    raise NotImplementedError
+    return [nome.strip().title() for nome in nomes]

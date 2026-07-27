@@ -1,13 +1,24 @@
 def senha_forte(senha: str) -> bool:
     """
-    Verifica se uma senha é considerada forte.
-
-    Regras:
-        - Pelo menos 8 caracteres
-        - Pelo menos uma letra maiúscula
-        - Pelo menos uma letra minúscula
-        - Pelo menos um número
-
-    Retorna True se forte, False caso contrário.
+    Verifica se uma senha atende aos critérios mínimos de segurança. Regras:
+    - Deve ter pelo menos 8 caracteres
+    - Deve conter pelo menos uma letra maiúscula
+    - Deve conter pelo menos uma letra minúscula
+    - Deve conter pelo menos um número
     """
-    raise NotImplementedError
+    if len(senha) < 8:
+        return False
+    
+    tem_maiuscula = False
+    tem_minuscula = False
+    tem_numero = False
+    
+    for char in senha:
+        if char.isupper():
+            tem_maiuscula = True
+        elif char.islower():
+            tem_minuscula = True
+        elif char.isdigit():
+            tem_numero = True
+            
+    return tem_maiuscula and tem_minuscula and tem_numero
